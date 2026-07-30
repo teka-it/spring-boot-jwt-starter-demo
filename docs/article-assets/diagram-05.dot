@@ -1,0 +1,3 @@
+digraph G { rankdir=TB; graph [bgcolor="transparent", pad="0.25", nodesep="0.45", ranksep="0.55", fontname="DejaVu Sans"]; node [shape=box, style="rounded,filled", fillcolor="#F5F9FC", color="#1F6FEB", fontcolor="#0B172A", fontname="DejaVu Sans", penwidth=1.5]; edge [color="#334E68", fontcolor="#334E68", fontname="DejaVu Sans", fontsize=9, penwidth=1.25, arrowsize=0.75];
+start [label="Client: POST /api/auth/refresh with R1"]; h [label="API: SHA-256(R1)"]; find [label="PostgreSQL: find token hash"]; active [label="Active session returned"]; revoke [label="Mark R1 revoked"]; store [label="Store hash of R2"]; done [label="Client receives A2 + R2"]; start->h->find->active->revoke->store->done;
+}

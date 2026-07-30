@@ -1,0 +1,5 @@
+digraph G { rankdir=TB; graph [bgcolor="transparent", pad="0.25", nodesep="0.55", ranksep="0.65", fontname="DejaVu Sans"];
+node [shape=box, style="rounded,filled", fillcolor="#F5F9FC", color="#1F6FEB", fontcolor="#0B172A", fontname="DejaVu Sans", penwidth=1.6, margin="0.17,0.11"];
+edge [color="#334E68", fontcolor="#334E68", fontname="DejaVu Sans", fontsize=10, penwidth=1.35, arrowsize=0.8];
+Login [label="Successful login"]; Access [label="Short-lived access JWT"]; Refresh [label="Opaque refresh token"]; Requests [label="Stateless API requests"]; Database [shape=cylinder,label="Stateful session record"]; Login -> Access; Login -> Refresh; Access -> Requests; Refresh -> Database;
+}

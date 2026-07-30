@@ -1,0 +1,8 @@
+digraph G { rankdir=TB; graph [bgcolor="transparent", pad="0.25", nodesep="0.55", ranksep="0.65", fontname="DejaVu Sans"];
+node [shape=box, style="rounded,filled", fillcolor="#F5F9FC", color="#1F6FEB", fontcolor="#0B172A", fontname="DejaVu Sans", penwidth=1.6, margin="0.17,0.11"];
+edge [color="#334E68", fontcolor="#334E68", fontname="DejaVu Sans", fontsize=10, penwidth=1.35, arrowsize=0.8];
+A [label="Receive raw refresh token"]; B [label="SHA-256 hash"]; C [label="Lookup stored record"]; D [shape=diamond,style="filled",label="Exists, active,
+unexpired?"]; E [label="401 Unauthorized",fillcolor="#FFF1F0",color="#CF222E"]; F [label="Mark old record revoked"]; G [label="Build Authentication
+from user and roles"]; H [label="Create new access JWT"]; I [label="Generate new random
+refresh token"]; J [label="Store replacement hash"]; K [label="Return new token pair"]; A->B->C->D; D->E [label="No"]; D->F [label="Yes"]; F->G->H->I->J->K;
+}

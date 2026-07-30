@@ -1,0 +1,9 @@
+digraph G { rankdir=TB; graph [bgcolor="transparent", pad="0.3", nodesep="0.35", ranksep="0.55", fontname="DejaVu Sans", compound=true]; node [shape=box, style="rounded,filled", fillcolor="#F7FAFC", color="#1F6FEB", fontcolor="#0B172A", fontname="DejaVu Sans", fontsize=9, penwidth=1.25, margin="0.12,0.08"]; edge [color="#486581", fontcolor="#334E68", fontname="DejaVu Sans", fontsize=8, penwidth=1.05, arrowsize=0.65];
+Client [label="Client",fillcolor="#E6FFFA",color="#0F766E"];
+subgraph cluster_auth { label="Authentication API"; color="#7DD3FC"; style="rounded"; AuthController; RegistrationService; LoginService; TokenRefreshService; RefreshTokenService; JwtTokenService; AuthenticationManager; UserDetailsService [label="DatabaseUserDetailsService"]; }
+subgraph cluster_sec { label="Protected request path"; color="#A7F3D0"; style="rounded"; ResourceServer [label="Spring Security
+OAuth2 Resource Server"]; JwtDecoder [label="JwtDecoder + issuer validation"]; Converter [label="JwtAuthenticationConverter"]; Context [label="SecurityContext"]; UserController; }
+subgraph cluster_db { label="PostgreSQL"; color="#C4B5FD"; style="rounded"; Users [shape=cylinder,label="app_user"]; Roles [shape=cylinder,label="role / user_role"]; RefreshTokens [shape=cylinder,label="refresh_token hashes"]; }
+Client->AuthController [label="register / login /
+refresh / logout"]; AuthController->RegistrationService; AuthController->LoginService; AuthController->TokenRefreshService; RegistrationService->Users; RegistrationService->Roles; LoginService->AuthenticationManager; AuthenticationManager->UserDetailsService; UserDetailsService->Users; UserDetailsService->Roles; LoginService->JwtTokenService; LoginService->RefreshTokenService; TokenRefreshService->JwtTokenService; TokenRefreshService->RefreshTokenService; RefreshTokenService->RefreshTokens; Client->ResourceServer [label="Bearer access JWT"]; ResourceServer->JwtDecoder->Converter->Context->UserController;
+}
